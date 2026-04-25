@@ -1,37 +1,36 @@
-<div id="game-container">
-<div class="flex flex-col min-h-full bg-gray-50">
-    <!-- Header -->
-    <header class="flex items-center justify-between p-3 bg-white border-b border-gray-200">
-        <button
-            hx-post="/reset"
-            hx-target="#game-container"
-            hx-swap="outerHTML"
-            class="text-gray-500 text-sm px-3 py-1.5 rounded active:bg-gray-100">
-            ← Back
-        </button>
-        <h1 class="font-bold text-gray-900">Soc Ops</h1>
-        <div class="w-16"></div>
-    </header>
+<div id="game-container" class="app-shell">
+    <div class="glass-panel w-full max-w-2xl mx-auto p-6 relative overflow-hidden">
+        <div class="glow-ring"></div>
+        <header class="flex items-center justify-between mb-5 relative z-10">
+            <button
+                hx-post="/reset"
+                hx-target="#game-container"
+                hx-swap="outerHTML"
+                class="neon-btn-soft text-sm px-4 py-2 rounded-2xl">
+                ← Back
+            </button>
 
-    <!-- Instructions -->
-    <p class="text-center text-gray-500 text-sm py-2 px-4">
-        Tap a square when you find someone who matches it.
-    </p>
+            <div class="text-center">
+                <p class="hero-strap mb-1">Soc Ops</p>
+                <h1 class="text-2xl font-bold text-white">Social Bingo</h1>
+            </div>
 
-    <!-- Bingo indicator -->
-    {% if session.has_bingo %}
-    <div class="bg-amber-100 text-amber-800 text-center py-2 font-semibold text-sm">
-        🎉 BINGO! You got a line!
-    </div>
-    {% endif %}
+            <div class="w-16"></div>
+        </header>
 
-    <!-- Board -->
-    <div class="flex-1 flex items-center justify-center p-3">
-        {% include "components/bingo_board.html" %}
+        <div class="glass-panel-soft p-5 mb-5">
+            <p class="text-gray-500 text-sm">Tap a square when you find someone who matches it.</p>
+            {% if session.has_bingo %}
+            <div class="status-chip mt-4">🎉 BINGO! You got a line!</div>
+            {% endif %}
+        </div>
+
+        <div class="board-wrapper">
+            {% include "components/bingo_board.html" %}
+        </div>
     </div>
 </div>
 
 {% if session.show_bingo_modal %}
     {% include "components/bingo_modal.html" %}
 {% endif %}
-</div>

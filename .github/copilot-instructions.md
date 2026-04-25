@@ -36,6 +36,12 @@ Frontend:
 - See `.github/instructions/frontend-design.instructions.md`.
 - Do not use VS Code Simple Browser.
 
+Design guide:
+- Commit to a strong theme for each redesign.
+- Use CSS variables, glassmorphism, gradients, and layered depth for polish.
+- Prefer distinctive typography, bold accent colors, and visible motion over generic UI styling.
+- Keep UI changes within templates and `app/static/css/app.css` unless new assets are required.
+
 Notes:
 - Session state is in-memory and cookie-keyed.
 - Reference `workshop/` and `docs/` for context without copying them.
