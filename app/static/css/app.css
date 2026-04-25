@@ -180,6 +180,129 @@ body::after {
     pointer-events: none;
 }
 
+.landing-hero {
+    display: grid;
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+@media (min-width: 860px) {
+    .landing-hero {
+        grid-template-columns: 1.2fr 0.85fr;
+        align-items: center;
+    }
+}
+
+.hero-actions {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.hero-preview {
+    position: relative;
+    padding: 1.5rem;
+    background: rgba(14, 20, 42, 0.92);
+    border: 1px solid rgba(59, 130, 246, 0.16);
+    border-radius: 1.5rem;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.hero-preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 24%);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.preview-title {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.preview-cell {
+    aspect-ratio: 1 / 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.preview-copy {
+    color: #94a3b8;
+    line-height: 1.75;
+    margin-top: 1rem;
+}
+
+.feature-row {
+    margin-top: 2rem;
+    display: grid;
+    gap: 1rem;
+}
+
+@media (min-width: 860px) {
+    .feature-row {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.feature-card {
+    position: relative;
+    overflow: hidden;
+    padding: 1.5rem;
+    background: rgba(9, 14, 33, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.09);
+    border-radius: 1.5rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+
+.feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 26%);
+    pointer-events: none;
+}
+
+.feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    color: #7dd3fc;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.feature-title {
+    margin-bottom: 0.5rem;
+    color: #f8fbff;
+    font-weight: 700;
+}
+
+.feature-copy {
+    color: #94a3b8;
+    line-height: 1.75;
+}
+
+.max-w-4xl {
+    max-width: 56rem;
+}
+
 .glow-ring {
     position: absolute;
     inset: -1rem;
