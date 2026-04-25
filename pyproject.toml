@@ -27,6 +27,8 @@ line-length = 88
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "W"]
+extend-select = ["ANN"]
+exclude = [".solutions"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
